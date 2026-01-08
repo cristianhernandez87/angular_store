@@ -1,0 +1,69 @@
+<div class="container mt-5">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h3>Mi Perfil</h3>
+        </div>
+        <div class="card-body">
+            @if (currentUser) {
+                <div class="row">
+                    <div class="col-md-4 text-center">
+                        <img src="https://ui-avatars.com/api/?name={{currentUser.name}}&background=random" 
+                             class="rounded-circle mb-3" width="150" alt="Avatar">
+                    </div>
+                    <div class="col-md-8">
+                        @if (isEditing) {
+                            <input type="text" class="form-control" [(ngModel)]="currentUser.name">
+                        } @else {
+                            <h4>{{ currentUser.name }}</h4>
+                        }
+                        <p class="text-muted">{{ currentUser.email }}</p>
+                        <hr>
+                        <p>
+                            <strong>📞 Teléfono:</strong>
+                            @if (isEditing) {
+                                <input type="tel" class="form-control" [(ngModel)]="currentUser.phone">
+                            } @else {
+                                <span>{{ currentUser.phone || 'Sin asignar' }}</span>
+                            }
+                        </p>
+                        <p>
+                            <strong>🏠 Dirección:</strong> 
+                            @if (isEditing) {
+                                <input type="text" class="form-control" [(ngModel)]="currentUser.address">
+                            } @else {
+                                <span>{{ currentUser.address || 'Sin asignar' }}</span>
+                            }
+                        </p>
+                        <p>
+                            <strong>🔑 Role:</strong>
+                            @if (isEditing) {
+                                <select class="form-select" [(ngModel)]="currentUser.role">
+                                    <option value="user">User</option>
+                                    <option value="admin">Admin</option>
+                                </select>
+                            } @else {
+                                <span class="badge bg-info">{{ currentUser.role }}</span>
+                            }
+                        </p>
+                    </div>
+                </div>
+            } @else {
+                <div class="text-center p-5">
+                    <div class="spinner-border text-primary" role="status"></div>
+                    <p>Cargando perfil...</p>
+                </div>
+            }
+        </div>
+        <div class="card-footer text-end">
+            @if (isEditing) {
+                <button class="btn btn-success me-2" (click)="saveProfile()">💾 Guardar</button>
+                
+                <button class="btn btn-secondary me-3" (click)="toggleEdit()">Cancelar</button>
+            } @else {
+                <button class="btn btn-warning me-3" (click)="toggleEdit()">✏️ Editar</button>
+            }
+
+            <button class="btn btn-danger" (click)="logout()">Cerrar Sesión</button>
+        </div>
+    </div>
+</div>

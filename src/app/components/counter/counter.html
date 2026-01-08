@@ -1,0 +1,10 @@
+<div class="input-group input-group-sm" style="width: 120px;">
+    <button class="btn btn-outline-secondary" type="button" (click)="decrement()">-</button>
+    
+    <input type="text" 
+           class="form-control text-center" 
+           [value]="quantity" 
+           readonly>
+           
+    <button class="btn btn-outline-secondary" type="button" (click)="increment()">+</button>
+</div>

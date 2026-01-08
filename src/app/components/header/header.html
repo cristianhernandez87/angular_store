@@ -1,0 +1,17 @@
+<header class="container-fluid bg-primary text-white p-3 mb-4">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <h1>My Application Header</h1>
+            </div>
+            <div class="col-12">
+                <app-main-menu
+                    class="d-flex flex-wrap"
+                    [itemsCard]="cartService.totalItems()"
+                    [currentUser]="user$ | async" 
+                    (logoutClicked)="handleLogout()">
+                </app-main-menu>
+            </div>
+        </div>
+    </div>  
+</header>

@@ -1,0 +1,61 @@
+<div class="container px-0">
+    <div class="row mx-0 mb-4">
+        <div class="col-12 bg-light p-3 mb-4 text-center">
+            <h2 class="m-0">Math Page</h2>
+        </div>
+    </div>
+    <div class="row mb-5">
+        <form [formGroup]="mathForm" class="col-12 col-lg-4 mx-auto mb-3">
+            <app-field 
+                label="Valor A" 
+                wrapperClass="w-100 mb-3"
+                placeholder="value-a"
+                id="value-a"
+                type="number" 
+                formControlName="valueA">
+            </app-field>
+            <app-field 
+                label="Valor B" 
+                wrapperClass="w-100 mb-3"
+                placeholder="value-a"
+                id="value-b"
+                type="number" 
+                formControlName="valueB">
+            </app-field>
+            <app-field 
+                label="Valor C" 
+                wrapperClass="w-100 mb-3"
+                placeholder="value-c"
+                id="value-c"
+                type="number" 
+                formControlName="valueC">
+            </app-field>
+
+            
+            <div class="mb-3">
+                <button 
+                    type="button" 
+                    class="btn btn-primary w-100 mb-3"
+                    (click)="calculateSum()">Calculate Sum</button>
+                
+                @if(mathResult) {
+                    <button 
+                        type="button" 
+                        class="btn btn-danger w-100"
+                        (click)="reset()">Reset</button>
+                }
+            </div>
+        </form>
+        <hr class="col-12">
+        <div class="col-l2 col-lg-4 mx-auto alert alert-success text-center">
+            <p class="text m-0">{{mathResult}}</p>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-12 col-lg-6 mx-auto text-center">
+            <h3 class="mb-3">Tasks List Component:</h3>
+            <app-list-tasks/>
+        </div>
+    </div>
+</div>

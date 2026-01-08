@@ -1,0 +1,86 @@
+<div class="card shadow-sm border-0">
+    <div class="card-body p-4">
+        <h3 class="card-title mb-4">
+            @if (productToEdit) {
+                Editar: <span class="text-primary">{{ productToEdit.name }}</span>
+            } @else {
+                Crear Nuevo Producto
+            }
+        </h3>
+
+        <form [formGroup]="productForm" (ngSubmit)="saveProduct()">
+            
+            <div class="row mb-3">
+                <div class="col-md-8">
+                    <app-field
+                        label="Nombre del Producto"
+                        id="prod-name"
+                        placeholder="Ej: iPhone 15 Pro"
+                        formControlName="name">
+                    </app-field>
+                </div>
+                <div class="col-md-4">
+                    <app-field
+                        label="Categoría"
+                        type="select"
+                        id="prod-category"
+                        placeholder="Selecciona..."
+                        [options]="categories"
+                        formControlName="category">
+                    </app-field>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <app-field
+                        label="Precio ($)"
+                        type="number"
+                        id="prod-price"
+                        placeholder="0.00"
+                        formControlName="price">
+                    </app-field>
+                </div>
+                <div class="col-md-8">
+                    <app-field
+                        label="URL de la Imagen"
+                        id="prod-image"
+                        placeholder="https://ejemplo.com/foto.jpg"
+                        formControlName="imageUrl">
+                    </app-field>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-12">
+                    <app-field
+                        label="Descripción Detallada"
+                        type="textarea"
+                        id="prod-desc"
+                        placeholder="Describe las características principales..."
+                        formControlName="description">
+                    </app-field>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mt-3">
+                
+                <div style="width: 200px;"> <app-field
+                        label="Producto Activo"
+                        type="checkbox"
+                        id="prod-active"
+                        formControlName="isActive">
+                    </app-field>
+                </div>
+
+                <button 
+                    type="submit" 
+                    class="btn btn-primary px-5"
+                    [disabled]="productForm.invalid">
+                    {{ productToEdit ? 'Actualizar Producto' : 'Guardar Producto' }}
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>

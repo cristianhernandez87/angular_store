@@ -1,0 +1,54 @@
+<div class="container mt-5">
+    
+    @if (loading()) {
+        <div class="text-center p-5">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Cargando...</span>
+            </div>
+        </div>
+    } @else if (product()) {
+        
+        <div class="row">
+            <div class="col-md-6 mb-4 text-center">
+                <img [src]="product()?.imageUrl" 
+                     [alt]="product()?.name" 
+                     class="img-fluid rounded shadow-sm" 
+                     style="max-height: 500px; object-fit: contain;">
+            </div>
+
+            <div class="col-md-6">
+                <span class="badge bg-secondary mb-2">{{ product()?.category | titlecase }}</span>
+                <h1 class="display-5 fw-bold">{{ product()?.name | titlecase }}</h1>
+                
+                <h3 class="text-success my-3">
+                    {{ product()?.price | currency:'USD' }}
+                </h3>
+
+                <p class="lead text-muted">
+                    {{ product()?.description }}
+                </p>
+
+                <hr class="my-4">
+
+                <div class="d-grid gap-2 col-lg-6">
+                    <app-counter [(quantity)]="currentQuantity"></app-counter>
+                    <button class="btn btn-primary btn-lg" (click)="addToCart()">
+                        Agregar al Carrito 🛒
+                    </button>
+                    <a routerLink="/products" class="btn btn-outline-secondary">
+                        Volver a la tienda
+                    </a>
+                    <a routerLink="/cart" class="btn btn-outline-secondary">
+                        Ir al Carrito
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    } @else {
+        <div class="alert alert-warning text-center">
+            <h3>Producto no encontrado</h3>
+            <a routerLink="/products" class="btn btn-link">Volver</a>
+        </div>
+    }
+</div>

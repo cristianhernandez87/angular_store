@@ -1,0 +1,30 @@
+<nav class="navbar navbar-expand-lg mb-3 col-lg-6">
+    <a routerLink="/" routerLinkActive="active" class="nav-link px-3">Home</a>
+    <a routerLink="/about" routerLinkActive="active" class="nav-link px-3">About</a>
+    <a routerLink="/dashboard" routerLinkActive="active" class="nav-link px-3">Dashboard</a>
+    <a routerLink="/math" routerLinkActive="active" class="nav-link px-3">Math</a>
+    <a routerLink="/products" routerLinkActive="active" class="nav-link px-3">Products</a>
+    <a routerLink="/cart" routerLinkActive="active" class="nav-link px-3">Cart</a>
+    @if (currentUser) {
+        <a routerLink="/profile" routerLinkActive="active" class="nav-link px-3 fw-bold text-primary">Profile</a>
+    }
+</nav>
+<div class="text-end col-lg-6">
+    @if (currentUser) {
+        <span class="me-3 small text-muted d-none d-md-block">
+            Hola, {{ currentUser.displayName || currentUser.email }}
+        </span>
+        <button class="btn btn-danger mx-1" (click)="logoutClicked.emit()">Logout</button>
+    } @else {
+        <a routerLink="/login" class="btn btn-success mx-1">Login</a>
+    }
+    <a routerLink="/cart" routerLinkActive="active" class="btn btn-secondary mx-1 position-relative">
+        <span>Carrito </span>
+        @if(itemsCard) {
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                {{ itemsCard }}
+                <span class="visually-hidden">productos en carrito</span>
+            </span>
+        }
+    </a>
+</div>

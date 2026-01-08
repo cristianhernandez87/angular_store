@@ -1,0 +1,32 @@
+<div class="container px-0">
+    <div class="row mx-0">
+        <div class="col-12 bg-light p-3 mb-4 text-center">
+            <h2 class="m-0">Products</h2>
+        </div>
+        @if (productService.products().length === 0) {
+            <div class="col-12 text-center p-5 text-muted bg-light rounded border border-dashed">
+                <h4>Cargando productos...</h4>
+            </div>
+        }
+
+        @for (item of productService.products(); track $index) {
+            <div class="col-md-6 col-xl-4 mb-3">
+                <app-product-card
+                    [product]="item"
+                    (addToCartClicked)="addToCart($event)"
+                    (showProductClicked)="showProductDetail(item)"
+                    (deleteProductClicked)="deleteProduct(item)"
+                    (editProductClicked)="onEditProduct(item)">
+                </app-product-card>
+            </div>
+        }
+
+        <div class="col-12">
+            <app-add-new-product 
+                [productToEdit]="selectedProductForEdit"  
+                (productAdded)="handleSaveProduct($event)">
+            </app-add-new-product>
+        </div>
+    </div>
+</div>
+
